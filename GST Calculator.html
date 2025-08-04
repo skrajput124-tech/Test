@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GST Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .calculator {
+      flex: 1 1 350px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      margin-top: 10px;
+      display: block;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+    }
+    .reset-container {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .reset-container button {
+      padding: 10px 25px;
+      font-size: 16px;
+      background-color: #f44336;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .reset-container button:hover {
+      background-color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>GST Calculator</h2>
+
+  <div class="container">
+    <!-- Add GST Calculator -->
+    <div class="calculator">
+      <h3>Add GST</h3>
+      <label>Base Price (₹):</label>
+      <input type="number" id="basePrice" placeholder="e.g. 1000">
+
+      <label>GST Percentage (%):</label>
+      <input type="number" id="gstAdd" placeholder="e.g. 18">
+
+      <div class="result" id="resultAdd">Total Price including GST: ₹0.00</div>
+    </div>
+
+    <!-- Remove GST Calculator -->
+    <div class="calculator">
+      <h3>Remove GST</h3>
+      <label>Total Price (₹):</label>
+      <input type="number" id="totalPrice" placeholder="e.g. 1180">
+
+      <label>GST Percentage (%):</label>
+      <input type="number" id="gstRemove" placeholder="e.g. 18">
+
+      <div class="result" id="resultRemove">Base Price excluding GST: ₹0.00</div>
+    </div>
+  </div>
+
+  <!-- Reset Button -->
+  <div class="reset-container">
+    <button onclick="resetCalculator()">Reset</button>
+  </div>
+
+  <script>
+    const basePriceInput = document.getElementById("basePrice");
+    const gstAddInput = document.getElementById("gstAdd");
+    const totalPriceInput = document.getElementById("totalPrice");
+    const gstRemoveInput = document.getElementById("gstRemove");
+
+    const resultAdd = document.getElementById("resultAdd");
+    const resultRemove = document.getElementById("resultRemove");
+
+    function calculateWithGST() {
+      const basePrice = parseFloat(basePriceInput.value);
+      const gst = parseFloat(gstAddInput.value);
+
+      if (!isNaN(basePrice) && !isNaN(gst)) {
+        const gstAmount = (basePrice * gst) / 100;
+        const total = basePrice + gstAmount;
+        resultAdd.textContent = `Total Price including GST: ₹${total.toFixed(2)}`;
+      } else {
+        resultAdd.textContent = "Total Price including GST: ₹0.00";
+      }
+    }
+
+    function calculateWithoutGST() {
+      const totalPrice = parseFloat(totalPriceInput.value);
+      const gst = parseFloat(gstRemoveInput.value);
+
+      if (!isNaN(totalPrice) && !isNaN(gst)) {
+        const basePrice = totalPrice / (1 + gst / 100);
+        resultRemove.textContent = `Base Price excluding GST: ₹${basePrice.toFixed(2)}`;
+      } else {
+        resultRemove.textContent = "Base Price excluding GST: ₹0.00";
+      }
+    }
+
+    function resetCalculator() {
+      basePriceInput.value = '';
+      gstAddInput.value = '';
+      totalPriceInput.value = '';
+      gstRemoveInput.value = '';
+      resultAdd.textContent = "Total Price including GST: ₹0.00";
+      resultRemove.textContent = "Base Price excluding GST: ₹0.00";
+    }
+
+    basePriceInput.addEventListener("input", calculateWithGST);
+    gstAddInput.addEventListener("input", calculateWithGST);
+    totalPriceInput.addEventListener("input", calculateWithoutGST);
+    gstRemoveInput.addEventListener("input", calculateWithoutGST);
+  </script>
+
+</body>
+</html>
